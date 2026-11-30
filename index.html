@@ -48,6 +48,23 @@ input,select{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(-
 #fab:active{transform:scale(.92)}.tabs{padding-left:6px;padding-right:6px}.tabs button{font-size:11px;padding:6px 2px}
 .bars{display:flex;align-items:flex-end;gap:5px;height:90px}.bars div{flex:1;border-radius:5px 5px 2px 2px}
 .yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card{box-shadow:0 1px 2px rgba(20,30,50,.04),0 10px 28px rgba(20,30,50,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{box-shadow:none}}
+:root[data-theme="dark"] .card{box-shadow:none}
+body{padding-bottom:150px}h1{font-size:32px;font-weight:800}.ico{border-radius:15px}
+.hero{background:linear-gradient(160deg,#0e2019,#1b4d3b);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(127,240,195,.18),transparent 70%);pointer-events:none}
+.hero{--ac:#4fe3a6}.hero .mut{color:rgba(255,255,255,.68)}.hero .link{color:#7ff0c3}.hero .big.neg{color:#ff7a80}
+#app>*{animation:fi .3s ease both}#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}#app>*:nth-child(4){animation-delay:.12s}#app>*:nth-child(n+5){animation-delay:.16s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+input:focus,select:focus{outline:none;border-color:var(--ac)}
+.item:active{opacity:.55}.chip:active,.cat:active,.btn:active,.tabs button:active{transform:scale(.96)}
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--bd);border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.tabs button{border-radius:20px;transition:background .2s,color .2s}.tabs button.on{background:var(--bg);color:var(--ac)}
+#fab{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:linear-gradient(145deg,#27b57f,#178a5c);box-shadow:0 10px 26px rgba(31,157,107,.45)}
+#toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+.sheet{animation:su .32s cubic-bezier(.2,.9,.3,1)}.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--bd);margin:-6px auto 14px}
+#modal.on{animation:bf .2s}@keyframes su{from{transform:translateY(100%)}}@keyframes bf{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -86,7 +103,7 @@ function chart(k,h){
  const my=m?yy(m):0,lay=(id,t,hh,color)=>`<clipPath id="${id}${k}"><rect x="0" y="${t}" width="300" height="${hh}"/></clipPath><g clip-path="url(#${id}${k})"><path d="${area}" fill="${color}" opacity=".16"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>`;
  return `<svg viewBox="0 0 300 ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px;display:block;overflow:visible">${m?lay("g",my,h-my,"var(--ac)")+lay("r",0,my,"var(--bad)")+`<line x1="0" x2="300" y1="${my}" y2="${my}" stroke="var(--mut)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" opacity=".7"/>`:lay("g",0,h,"var(--ac)")}</svg>`}
 function hero(k,h){const t=spent(k),m=metaOf(k),i=inc(k);
- return `<div class="card"><div class="mut">Gastado en ${nombre(k)}</div><div class="big ${m&&t>m?"neg":""}">${eur(t)}</div>
+ return `<div class="card hero"><div class="mut">Gastado en ${nombre(k)}</div><div class="big ${m&&t>m?"neg":""}" data-v="${t}">${eur(t)}</div>
  <div class="row"><span class="mut">${m?(t>m?"Te has pasado "+eur(t-m):"Te quedan "+eur(m-t)):"Pon una meta"}</span><button class="link" data-act="meta" data-k="${k}">Meta: ${m?eur(m):"definir"}</button></div>
  ${i?`<div class="row mut" style="margin-top:6px"><span>Ingresos ${eur(i)}</span><span>Ahorro ${eur(i-t)}</span></div>`:""}<div style="margin-top:16px">${chart(k,h||110)}</div></div>`}
 function row(g,k,i,tag){const c=gc(g.c),d=new Date(g.t).toLocaleDateString("es-ES",{day:"numeric",month:"short"});
@@ -129,6 +146,7 @@ function editGoal(id){const g=S.goals.find(x=>x.id===id)||{id:"g"+Date.now(),n:"
  modal(g.nuevo?"Nuevo objetivo":"Editar objetivo",[{id:"n",l:"Nombre (ej. viaje, ordenador)",v:g.n},{id:"t",l:"Cuánto quieres reunir",t:"num",v:String(g.t).replace(".",",")},{id:"s",l:"Ya ahorrado",t:"num",v:String(g.s).replace(".",",")}],()=>{
   const t=num("t"),s=num("s")||0;if(!fv("n")||isNaN(t)||t<=0)return;const n={id:g.id,n:fv("n"),t,s},i=S.goals.findIndex(x=>x.id===g.id);i<0?S.goals.push(n):S.goals[i]=n;save();render()},g.nuevo?null:()=>{S.goals=S.goals.filter(x=>x.id!==id);save();render()})}
 function aportar(id){const g=S.goals.find(x=>x.id===id);modal("Aportar a "+g.n,[{id:"a",l:"Importe (en negativo para sacar dinero)",t:"num",v:""}],()=>{const a=num("a");if(isNaN(a))return;g.s=Math.max(0,Math.round((g.s+a)*100)/100);save();render();if(g.s>=g.t)toast("¡Objetivo conseguido! 🎉")})}
+function countUp(){document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.dataset.v;if(!v)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/500),x=1-Math.pow(1-p,3);e.textContent=eur(Math.round(v*x*100)/100);if(p<1)requestAnimationFrame(f)})(t0)})}
 function render(){
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab&&!det||det&&b.dataset.tab==="meses"));
  let h="";
@@ -138,7 +156,7 @@ function render(){
  else h=`<h1>Ajustes</h1><div class="card"><h2>Meta mensual</h2><button class="item" data-act="meta" data-k="${now}" style="width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:6px 0"><div class="ico">🎯</div><div class="t"><b>${metaOf(now)?eur(metaOf(now)):"Sin definir"}</b><span class="mut">Meta de ${nombre(now)} · toca para cambiarla</span></div></button><button class="item" data-act="defmeta" style="width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:6px 0"><div class="ico">🔁</div><div class="t"><b>${S.def?eur(S.def):"Sin definir"}</b><span class="mut">Meta por defecto para los demás meses</span></div></button></div><div class="card"><h2>Categorías</h2>${Object.entries(S.cats).map(([k,c])=>`<div class="item" data-cedit="${k}"><div class="ico">${c[0]}</div><div class="t"><b>${c[1]}</b><span class="mut">${c[3]?"Límite "+eur(c[3]):"Sin límite"}</span></div></div>`).join("")}<button class="link" data-act="newcat">+ Nueva categoría</button></div>
  <div class="card"><h2>Gastos fijos (se añaden solos cada mes)</h2>${S.rec.map(r=>`<div class="item" data-redit="${r.id}"><div class="ico">${gc(r.c)[0]}</div><div class="t"><b>${r.n||gc(r.c)[1]} · ${eur(r.a)}</b><span class="mut">Cada mes, día ${r.d}</span></div></div>`).join("")}<button class="link" data-act="newrec">+ Nuevo gasto fijo</button></div>
  <div class="card"><h2>Tema</h2><div class="seg">${[["auto","Auto"],["light","Claro"],["dark","Oscuro"]].map(([v,t])=>`<button class="chip ${S.th===v?"on":""}" data-th="${v}">${t}</button>`).join("")}</div><h2>Moneda</h2><div class="seg" style="margin:0">${["€","$","£"].map(v=>`<button class="chip ${S.cur===v?"on":""}" data-cur="${v}">${v}</button>`).join("")}</div></div>`;
- $("app").innerHTML=h}
+ $("app").innerHTML=h;countUp()}
 function close(){$("modal").className="";$("modal").innerHTML=""}
 function openAdd(){const a=$("amt")?$("amt").value:"",n=$("note")?$("note").value:"",dt=$("dt")?$("dt").value:dstr(Date.now()),tg=$("tag")?$("tag").value:"";
  $("modal").innerHTML=`<div class="sheet"><div class="seg"><button class="chip ${ty==="g"?"on":""}" data-ty="g">Gasto</button><button class="chip ${ty==="i"?"on":""}" data-ty="i">Ingreso</button></div>
