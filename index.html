@@ -157,6 +157,24 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 :root[data-theme="dark"] #lens{background:rgba(0,0,0,.32)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.1)!important}
 :root[data-theme="dark"] .tabs.drag #lens{background:rgba(255,255,255,.03)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(255,255,255,.1),inset 0 0 18px rgba(255,255,255,.05),0 14px 34px rgba(0,0,0,.6)!important}
 #lc button{color:inherit!important}
+:root{--rim1:rgba(255,255,255,.95);--rim2:rgba(110,120,140,.22);--tlbg:rgba(255,255,255,.22);--tlsh:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 -5px 9px rgba(0,0,0,.08),0 6px 16px rgba(20,30,50,.25);--thsh:0 1px 3px rgba(0,0,0,.28);--toff:rgba(120,120,128,.32)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--rim1:rgba(255,255,255,.5);--rim2:rgba(255,255,255,.07);--tlbg:rgba(8,8,10,.62);--tlsh:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.5);--thsh:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35);--toff:rgba(120,120,128,.4)}}
+:root[data-theme="dark"]{--rim1:rgba(255,255,255,.5);--rim2:rgba(255,255,255,.07);--tlbg:rgba(8,8,10,.62);--tlsh:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.5);--thsh:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35);--toff:rgba(120,120,128,.4)}
+.btn,.kp button,.quick button{position:relative}
+.tabs::after,#fab::after,#toast::after,#lens::after,.btn::after,.kp button::after,.quick button::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--rim1),var(--rim2) 35%,var(--rim2) 65%,var(--rim1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.tabs{border-color:transparent!important}
+.card{border-radius:28px}.sl{border-radius:26px}.sheet{border-radius:34px 34px 0 0}.btn,.quick button,.chip{border-radius:999px}.kp button{border-radius:22px}.cat{border-radius:20px}input,select{border-radius:18px}#q,#qc{border-radius:999px;border:0;background-color:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:inset 0 0 0 1px var(--bd)}
+#q{padding-left:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f9c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:15px center;background-size:19px}
+.srow{border-bottom:0!important;position:relative}.srow:not(:last-child)::before{content:"";position:absolute;left:58px;right:0;bottom:0;height:1px;background:var(--bd)}
+.srow:active{background:color-mix(in srgb,var(--tx) 8%,transparent)}
+.sic{border-radius:9px}.sic.ac{background:var(--ac);color:#fff}.sic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sw2{--c:22px;--w:38px;--h:24px;--tk:var(--toff);width:64px;height:30px;border-radius:15px;background:var(--toff);touch-action:none;transition:background .3s}
+.sw2.on{--c:42px;--tk:var(--ac);background:var(--ac)}
+.sw2.pr{--w:58px;--h:40px}
+.sw2 i{position:absolute;top:50%;left:calc(var(--c) - var(--w)/2);width:var(--w);height:var(--h);margin-top:calc(var(--h)/-2);border-radius:999px;background:#fff;box-shadow:var(--thsh);transform:none!important;transition:left .5s cubic-bezier(.34,1.45,.5,1),width .3s cubic-bezier(.34,1.45,.5,1),height .3s cubic-bezier(.34,1.45,.5,1),margin-top .3s cubic-bezier(.34,1.45,.5,1),background .25s,box-shadow .25s}
+.sw2.dr i{transition:width .3s cubic-bezier(.34,1.45,.5,1),height .3s cubic-bezier(.34,1.45,.5,1),margin-top .3s cubic-bezier(.34,1.45,.5,1),background .25s}
+.sw2.pr i{background:var(--tlbg);box-shadow:var(--tlsh);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sw2 i::after{content:"";position:absolute;inset:8px 7px;border-radius:999px;background:var(--tk);opacity:0;transition:opacity .25s}.sw2.pr i::after{opacity:1}
 </style>
 </head>
 <body>
@@ -309,14 +327,22 @@ document.addEventListener("pointerup",up);document.addEventListener("pointercanc
 document.addEventListener("pointerdown",e=>{const c=e.target.closest(".chw[data-c]");if(!c)return;cw=c;clearTimeout(tm);show(e)});
 document.addEventListener("pointermove",e=>{if(cw)show(e)});
 const end=()=>{if(!cw)return;const c=cw;cw=null;tm=setTimeout(()=>c.classList.remove("on"),2200)};document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
-function ajustes(){const R=(ic,t,sub,r,attr,cls)=>`<button class="srow ${cls||""}" ${attr}><span class="sic">${ic}</span><span class="st"><b>${t}</b>${sub?`<span class="mut">${sub}</span>`:""}</span>${r?`<span class="sr">${r}</span>`:""}<span class="chev">›</span></button>`,
- SW=(ic,t,sub,on,act)=>`<button class="srow" data-act="${act}" role="switch" aria-checked="${on}"><span class="sic">${ic}</span><span class="st"><b>${t}</b>${sub?`<span class="mut">${sub}</span>`:""}</span><span class="sw2 ${on?"on":""}"><i></i></span></button>`;
- return `<h1>Ajustes</h1><div class="sg" style="margin-top:0">Metas</div><div class="sl">${R("🎯","Meta de "+nombre(now),"",metaOf(now)?eur(metaOf(now)):"Sin definir",`data-act="meta" data-k="${now}"`)}${R("🔁","Meta por defecto","Para los meses sin meta propia",S.def?eur(S.def):"Sin definir",'data-act="defmeta"')}</div>
- <div class="sg">Categorías</div><div class="sl">${Object.entries(S.cats).map(([k,c])=>R(c[0],c[1],"",c[3]?"Límite "+eur(c[3]):"Sin límite",`data-cedit="${k}"`)).join("")}${R("＋","Nueva categoría","","",'data-act="newcat"',"add")}</div>
- <div class="sg">Gastos e ingresos fijos</div><div class="sl">${S.rec.map(r=>R(r.i?"💰":gc(r.c)[0],r.n||(r.i?"Ingreso":gc(r.c)[1]),"Cada mes, día "+r.d,eur(r.a),`data-redit="${r.id}"`)).join("")}${R("＋","Nuevo gasto o ingreso fijo","","",'data-act="newrec"',"add")}</div>
+const IC=Object.fromEntries(Object.entries({t:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',r:'<path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/>',p:'<path d="M12 5v14M5 12h14"/>',s:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',m:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',b:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'}).map(([k,v])=>[k,'<svg viewBox="0 0 24 24" aria-hidden="true">'+v+'</svg>']));
+let swt=0;
+function setSw(name,on,btn){const s=btn.querySelector(".sw2");s.classList.toggle("on",on);btn.setAttribute("aria-checked",on);if(name==="lg"){S.nolg=on?0:1;save();LG.w=0;lensLoop(60)}else if(name==="rm"){S.rm=on?1:0;save();theme()}}
+(function(){let tr=null,btn=null,sx=0,c0=0,drag=false;
+document.addEventListener("pointerdown",e=>{const s=e.target.closest(".sw2");if(!s)return;tr=s;btn=s.closest("button");sx=e.clientX;drag=false;c0=s.classList.contains("on")?42:22;s.classList.add("pr")});
+document.addEventListener("pointermove",e=>{if(!tr)return;const dx=e.clientX-sx;if(!drag&&Math.abs(dx)>4){drag=true;try{tr.setPointerCapture(e.pointerId)}catch(_){}tr.classList.add("dr")}if(drag)tr.style.setProperty("--c",Math.max(14,Math.min(50,c0+dx))+"px")});
+const end=()=>{if(!tr)return;const s=tr;tr=null;s.classList.remove("pr","dr");if(drag){const c=parseFloat(s.style.getPropertyValue("--c"))||c0;s.style.removeProperty("--c");swt=Date.now();const on=c>32;if(on!==s.classList.contains("on"))setSw(btn.dataset.act,on,btn)}drag=false};
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
+function ajustes(){const R=(ic,t,sub,r,attr,cls)=>`<button class="srow ${cls||""}" ${attr}><span class="sic ${ic.startsWith("<svg")?"ac":""}">${ic}</span><span class="st"><b>${t}</b>${sub?`<span class="mut">${sub}</span>`:""}</span>${r?`<span class="sr">${r}</span>`:""}<span class="chev">›</span></button>`,
+ SW=(ic,t,sub,on,act)=>`<button class="srow" data-act="${act}" role="switch" aria-checked="${on}"><span class="sic ${ic.startsWith("<svg")?"ac":""}">${ic}</span><span class="st"><b>${t}</b>${sub?`<span class="mut">${sub}</span>`:""}</span><span class="sw2 ${on?"on":""}"><i></i></span></button>`;
+ return `<h1>Ajustes</h1><div class="sg" style="margin-top:0">Metas</div><div class="sl">${R(IC.t,"Meta de "+nombre(now),"",metaOf(now)?eur(metaOf(now)):"Sin definir",`data-act="meta" data-k="${now}"`)}${R(IC.r,"Meta por defecto","Para los meses sin meta propia",S.def?eur(S.def):"Sin definir",'data-act="defmeta"')}</div>
+ <div class="sg">Categorías</div><div class="sl">${Object.entries(S.cats).map(([k,c])=>R(c[0],c[1],"",c[3]?"Límite "+eur(c[3]):"Sin límite",`data-cedit="${k}"`)).join("")}${R(IC.p,"Nueva categoría","","",'data-act="newcat"',"add")}</div>
+ <div class="sg">Gastos e ingresos fijos</div><div class="sl">${S.rec.map(r=>R(r.i?"💰":gc(r.c)[0],r.n||(r.i?"Ingreso":gc(r.c)[1]),"Cada mes, día "+r.d,eur(r.a),`data-redit="${r.id}"`)).join("")}${R(IC.p,"Nuevo gasto o ingreso fijo","","",'data-act="newrec"',"add")}</div>
  <div class="sg">Apariencia</div><div class="sl"><div class="segr"><div class="cap">Tema</div><div class="seg">${[["auto","Auto"],["light","Claro"],["dark","Oscuro"]].map(([v,t])=>`<button class="chip ${S.th===v?"on":""}" data-th="${v}">${t}</button>`).join("")}</div></div><div class="segr"><div class="cap">Moneda</div><div class="seg">${["€","$","£"].map(v=>`<button class="chip ${S.cur===v?"on":""}" data-cur="${v}">${v}</button>`).join("")}</div></div><div class="segr"><div class="cap">Color</div><div class="seg">${Object.entries(P).map(([k,v])=>`<button class="chip ${S.ac===k?"on":""}" data-ac="${k}" aria-label="Color ${k}" style="padding:12px 0"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${v[0]};vertical-align:middle"></span></button>`).join("")}</div></div></div>
- <div class="sg">Efectos</div><div class="sl">${SW("✨","Refracción de la burbuja","Efecto de cristal en la barra",!S.nolg,"lg")}${SW("🐢","Reducir animaciones","Menos movimiento en toda la app",!!S.rm,"rm")}</div>
- <div class="sg">Ayuda</div><div class="sl">${R("📖","Ver tutorial","","",'data-act="welcome"')}</div>`}
+ <div class="sg">Efectos</div><div class="sl">${SW(IC.s,"Refracción de la burbuja","Efecto de cristal en la barra",!S.nolg,"lg")}${SW(IC.m,"Reducir animaciones","Menos movimiento en toda la app",!!S.rm,"rm")}</div>
+ <div class="sg">Ayuda</div><div class="sl">${R(IC.b,"Ver tutorial","","",'data-act="welcome"')}</div>`}
 function countUp(){document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.dataset.v;if(!v)return;if(S.rm||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1000),x=1-Math.pow(1-p,3);e.textContent=eur(Math.round(v*x*100)/100);if(p<1)requestAnimationFrame(f)})(t0)})}
 function render(){
  document.querySelectorAll(".tabs>button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab&&!det||det&&b.dataset.tab==="meses"));
@@ -369,7 +395,7 @@ document.addEventListener("click",e=>{
  else if(d.more!==undefined){mo=1;openAdd()}
  else if(d.del){const[k,i]=d.del.split("|");delEntry(k,+i)}
  else if(d.act==="undoDel"){if(lastDel){const{k,g,trip}=lastDel;put(k,g);if(trip)S.trips.push(trip);save();lastDel=null;$("toast").className="";render()}}
- else if(d.act==="rm"){S.rm=S.rm?0:1;save();theme();render()}
+ else if(d.act==="rm"){if(Date.now()-swt<400)return;setSw("rm",S.rm?0:1,t)}
  else if(d.tg!==undefined&&$("tag")){$("tag").value=d.tg}
  else if(d.yr){ry+=+d.yr;render()}
  else if(d.gadd)aportar(d.gadd)
@@ -386,7 +412,7 @@ document.addEventListener("click",e=>{
  else if(d.wedit)editWish(d.wedit)
  else if(d.wbuy)buyWish(d.wbuy)
  else if(d.act==="newwish")editWish()
- else if(d.act==="lg"){S.nolg=S.nolg?0:1;save();LG.w=0;lensLoop(60);render()}
+ else if(d.act==="lg"){if(Date.now()-swt<400)return;setSw("lg",S.nolg?1:0,t)}
  else if(d.act==="welcome")welcome(0)
  else if(d.act==="newgoal")editGoal()
  else if(d.act==="add")openAdd()
