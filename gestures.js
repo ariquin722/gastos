@@ -1,0 +1,11 @@
+(function(){let el=null,sx=0,sy=0,dx=0,mode=0,op=null;
+document.addEventListener("pointerdown",e=>{const it=e.target.closest(".sw .item");if(op&&op!==it&&!e.target.closest(".swd")){op.style.transition="transform .4s cubic-bezier(.22,1,.36,1)";op.style.transform="";op=null}if(!it)return;el=it;sx=e.clientX;sy=e.clientY;dx=0;mode=0});
+document.addEventListener("pointermove",e=>{if(!el)return;const x=e.clientX-sx,y=e.clientY-sy;if(!mode){if(Math.abs(x)>8&&Math.abs(x)>Math.abs(y)*1.3){mode=1;try{el.setPointerCapture(e.pointerId)}catch(_){}el.style.transition="none"}else if(Math.abs(y)>10){el=null;return}}if(mode){dx=Math.max(-110,Math.min(120,x+(op===el?-90:0)));el.style.transform="translateX("+dx+"px)"}});
+const up=()=>{if(!el)return;if(mode){swEnd=Date.now();el.style.transition="transform .45s cubic-bezier(.22,1,.36,1)";if(dx<-55){el.style.transform="translateX(-90px)";op=el}else if(dx>80){el.style.transform="";op=null;const[k,i]=el.dataset.edit.split("|");editEntry(k,+i)}else{el.style.transform="";if(op===el)op=null}}el=null;mode=0};
+document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)})();
+function setSw(name,on,btn){const s=btn.querySelector(".sw2");s.classList.toggle("on",on);btn.setAttribute("aria-checked",on);if(name==="lg"){S.nolg=on?0:1;save();LG.w=0;lensLoop(60)}else if(name==="rm"){S.rm=on?1:0;save();theme()}else if(name==="ex"){ex=on?1:0}}
+(function(){let tr=null,btn=null,sx=0,c0=0,drag=false;
+document.addEventListener("pointerdown",e=>{const s=e.target.closest(".sw2");if(!s)return;tr=s;btn=s.closest("button");sx=e.clientX;drag=false;c0=s.classList.contains("on")?42:22;s.classList.add("pr")});
+document.addEventListener("pointermove",e=>{if(!tr)return;const dx=e.clientX-sx;if(!drag&&Math.abs(dx)>4){drag=true;try{tr.setPointerCapture(e.pointerId)}catch(_){}tr.classList.add("dr")}if(drag)tr.style.setProperty("--c",Math.max(14,Math.min(50,c0+dx))+"px")});
+const end=()=>{if(!tr)return;const s=tr;tr=null;s.classList.remove("pr","dr");if(drag){const c=parseFloat(s.style.getPropertyValue("--c"))||c0;s.style.removeProperty("--c");swt=Date.now();const on=c>32;if(on!==s.classList.contains("on"))setSw(btn.dataset.act,on,btn)}drag=false};
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end)})();
