@@ -1,5 +1,5 @@
 const LN={x:0,v:0,w:60,s:1,sv:0,cs:1,cv:0,tx:0,ts:1,tc:1,run:false,last:0,drag:false};
-function lnApply(){const bs=[...document.querySelectorAll(".tabs>button")],p=bs[0].offsetLeft,e=bs[bs.length-1],st=Math.min(.16,Math.abs(LN.v)/6000),sx=LN.s*(1+st),sy=LN.s*(1-st*.7),q=Math.max(0,Math.min(1,(LN.cs-1)/.28));
+function lnApply(){const fb=$("fab"),nv=document.querySelector(".tabs");if(fb&&nv){const hh=nv.offsetHeight+"px";if(fb.style.height!==hh){fb.style.height=hh;fb.style.width=hh}}const bs=[...document.querySelectorAll(".tabs>button")],p=bs[0].offsetLeft,e=bs[bs.length-1],st=Math.min(.16,Math.abs(LN.v)/6000),sx=LN.s*(1+st),sy=LN.s*(1-st*.7),q=Math.max(0,Math.min(1,(LN.cs-1)/.28));
  if(LG.dm&&Math.abs(q-LG.k)>.02){LG.k=q;LG.dm.forEach((n,i)=>n.setAttribute("scale",LG.A*2*LG.f[i]*q))}
  if(LG.url){const on=q>.03;if(on!==!!LG.act){LG.act=on?1:0;$("lz").style.filter=on?LG.url:"none"}}
  $("lens").style.width=LN.w+"px";$("lens").style.transform="translateX("+LN.x+"px) scale("+sx+","+sy+")";$("lw").style.transform="scale("+LN.cs/sx+","+LN.cs/sy+")";$("lc").style.width=(e.offsetLeft+e.offsetWidth-p)+"px";$("lc").style.transform="translateX("+(p-LN.x)+"px)";$("lc").style.color="color-mix(in srgb,var(--ac) "+Math.round((1-q)*100)+"%,var(--tx))";
