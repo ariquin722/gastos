@@ -28,6 +28,8 @@ document.addEventListener("click",e=>{
  else if(d.mv){mv=d.mv;render()}
  else if(d.vy){vy+=+d.vy;render()}
  else if(d.tedit)editTrip(d.tedit)
+ else if(d.act==="settings"){prevTab=tab==="aj"?prevTab:tab;tab="aj";det=null;render();scrollTo(0,0)}
+ else if(d.act==="closeSet"){tab=prevTab||"hoy";render();scrollTo(0,0)}
  else if(d.act==="budget")editBudget()
  else if(d.act==="pot")editPot()
  else if(d.act==="newtrip")editTrip()

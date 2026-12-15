@@ -21,3 +21,4 @@ let LG={w:0,h:0,n:0};let mo=0,swEnd=0,lastDel=null;
 let swt=0;
 let dragEnd=0;
 let ly=0;
+let prevTab="hoy";
