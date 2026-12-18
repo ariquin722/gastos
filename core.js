@@ -22,3 +22,14 @@ let swt=0;
 let dragEnd=0;
 let ly=0;
 let prevTab="hoy";
+let pl=1,DECK=null;
+const VER=3;
+const NEWS=[
+{v:3,i:"🧾",t:"Pagos a plazos",d:"Al añadir un gasto puedes repartirlo en 2, 3, 4 o 6 meses (Klarna, tarjeta…) y se apunta solo en cada mes."},
+{v:3,i:"🗓️",t:"Empezar a contar",d:"En Ajustes eliges el mes desde el que cuentas en serio. Los meses anteriores no cuentan en medias, mes más barato ni ahorro."},
+{v:3,i:"🏦",t:"Cuadrar con el banco",d:"En Ahorro, «Ajustar a mi saldo» te deja poner lo que tienes de verdad en el banco y la app lo cuadra."},
+{v:3,i:"⌨️",t:"Panel de añadir",d:"Teclado más grande, categoría nueva al momento con el ＋ y ya no se cierra sin querer al deslizar."},
+{v:3,i:"✨",t:"Barra de pestañas",d:"Ya no se encoge al bajar y Ajustes no esconde ninguna pestaña."},
+{v:2,i:"🎨",t:"Nuevo diseño",d:"Resumen del mes con barra de progreso, botones de cristal arriba (Ajustes a la izquierda y + a la derecha) y un + que cambia según la pestaña."},
+{v:2,i:"🧮",t:"Reparto de la meta",d:"En Ajustes → Reparto por categorías pones un máximo para cada una (gasolina, comida…) y la app te avisa al llegar al 80 %."}
+];

@@ -16,3 +16,5 @@ function syncTrip(t){dropTrip(t.id);const d=new Date(t.f+"T12:00");put(mk(d),{id
 function delEntry(k,i){const g=list(k)[i];if(!g)return;let trip=null;if(g.tr){trip=S.trips.find(t=>t.id===g.tr)||null;S.trips=S.trips.filter(t=>t.id!==g.tr)}S.gastos[k].splice(i,1);lastDel={k,g,trip};save();render();toast("Movimiento borrado",2)}
 function repSum(){return Object.values(S.cats).reduce((a,c)=>a+(c[3]||0),0)}
 const catC=(k,c)=>list(k).filter(g=>!g.i&&!g.x&&(S.cats[g.c]?g.c:"otros")===c).reduce((a,g)=>a+g.a,0);
+const counted=k=>!S.start||k>=S.start;
+function accRaw(){let a=0;Object.keys(S.gastos).forEach(k=>{if(counted(k)&&inc(k)>0)a+=inc(k)-spent(k)});return a}
